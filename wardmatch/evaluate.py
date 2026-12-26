@@ -110,7 +110,10 @@ def run(exam_name, articles, vectors, agent=None):
 
         def answer(text, way=way, cut_off=cut_off):
             i, s = way(text)
-            return (articles[i].id if s >= cut_off else None), None, {}
+            line = next(ln for ln in exam if ln["text"] == text)
+            fits = judge(line, articles[i].id, truths) == "right"
+            remark = {"score": round(s, 4), "fits": fits}
+            return (articles[i].id if s >= cut_off else None), None, remark
 
         reports.append(score(name, answer, exam, truths) | {"cut_off": round(cut_off, 3)})
 

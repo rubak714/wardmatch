@@ -12,7 +12,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 52.6316,
+   "fits": false
   },
   {
    "text": "Handschuhe Nitril L 400 St",
@@ -20,7 +22,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 49.1228,
+   "fits": false
   },
   {
    "text": "U-Handschuhe Latex S puderfrei",
@@ -28,7 +32,9 @@
    "verdict": "right",
    "article": "Kranich KR10063",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 72.3404,
+   "fits": true
   },
   {
    "text": "exam gloves nitrile medium 3 boxes",
@@ -36,7 +42,9 @@
    "verdict": "wrong",
    "article": "Otter OT-10007",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 58.3333,
+   "fits": false
   },
   {
    "text": "Vinylhandschuhe Größe XL",
@@ -44,7 +52,9 @@
    "verdict": "wrong",
    "article": "Igel IG10126",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 58.8235,
+   "fits": false
   },
   {
    "text": "Einmalhandschuhe Nitril",
@@ -52,7 +62,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 55.0725,
+   "fits": false
   },
   {
    "text": "Handschuhe Größe M 10 Pck",
@@ -60,7 +72,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 55.0725,
+   "fits": false
   },
   {
    "text": "OP-Handschuhe 7,5 latexfrei",
@@ -68,7 +82,9 @@
    "verdict": "right",
    "article": "Kranich KR10196",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 100.0,
+   "fits": true
   },
   {
    "text": "sterile OP Handschuhe Latex Gr 7",
@@ -76,7 +92,9 @@
    "verdict": "wrong",
    "article": "Igel IG10126",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 73.6842,
+   "fits": false
   },
   {
    "text": "OP-Handschuhe Latex Gr. 9,5",
@@ -84,7 +102,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10182",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 82.6087,
+   "fits": false
   },
   {
    "text": "Viggo grün 100 St.",
@@ -92,7 +112,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 47.8261,
+   "fits": false
   },
   {
    "text": "Venenverweilkanüle rosa mit Port",
@@ -100,7 +122,9 @@
    "verdict": "right",
    "article": "Kranich KR10287",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 81.4815,
+   "fits": true
   },
   {
    "text": "VVK 22G blau",
@@ -108,7 +132,9 @@
    "verdict": "right",
    "article": "Dachs D10294",
    "packs": null,
-   "seconds": 0.003
+   "seconds": 0.003,
+   "score": 73.6842,
+   "fits": true
   },
   {
    "text": "Braunüle 18G Safety",
@@ -116,7 +142,9 @@
    "verdict": "right",
    "article": "Dachs D10273",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 68.9655,
+   "fits": true
   },
   {
    "text": "Flexüle orange, 1 Pck",
@@ -124,7 +152,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 43.1373,
+   "fits": false
   },
   {
    "text": "IV cannula 20G without port, safety, 200 pcs",
@@ -132,7 +162,9 @@
    "verdict": "wrong",
    "article": "Luchs LX10245",
    "packs": null,
-   "seconds": 0.007
+   "seconds": 0.006,
+   "score": 62.0,
+   "fits": false
   },
   {
    "text": "Viggos bitte nachbestellen",
@@ -140,7 +172,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 44.0678,
+   "fits": false
   },
   {
    "text": "Venenverweilkanüle 26G violett",
@@ -148,7 +182,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10231",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 75.0,
+   "fits": false
   },
   {
    "text": "Kanülen gelb 0,9 x 40",
@@ -156,7 +192,9 @@
    "verdict": "wrong",
    "article": "Igel IG10301",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 57.1429,
+   "fits": false
   },
   {
    "text": "Kanüle 21G x 40 mm grün 2 Pack",
@@ -164,7 +202,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10329",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 59.7015,
+   "fits": false
   },
   {
    "text": "Injektionskanüle 23G 30mm",
@@ -172,7 +212,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10329",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.005,
+   "score": 78.0488,
+   "fits": false
   },
   {
    "text": "needle 25G x 16 mm",
@@ -180,7 +222,9 @@
    "verdict": "right",
    "article": "Luchs LX10329",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 80.0,
+   "fits": true
   },
   {
    "text": "Aufziehkanüle 18G 40mm",
@@ -188,7 +232,9 @@
    "verdict": "right",
    "article": "Dachs D10343",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 56.0,
+   "fits": true
   },
   {
    "text": "Einmalkanülen 30G 13 mm",
@@ -196,7 +242,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10343",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 63.3333,
+   "fits": false
   },
   {
    "text": "Spritzen 10ml Luer Lock 100 Stück",
@@ -204,7 +252,9 @@
    "verdict": "wrong",
    "article": "Dachs D10462",
    "packs": null,
-   "seconds": 0.007
+   "seconds": 0.006,
+   "score": 62.5,
+   "fits": false
   },
   {
    "text": "10er Spritzen",
@@ -212,7 +262,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.003,
+   "score": 54.5455,
+   "fits": true
   },
   {
    "text": "Perfusorspritze 50 ml LL",
@@ -220,7 +272,9 @@
    "verdict": "right",
    "article": "Dachs D10504",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.004,
+   "score": 60.3774,
+   "fits": true
   },
   {
    "text": "Spritze 5 ml Luer",
@@ -228,7 +282,9 @@
    "verdict": "wrong",
    "article": "Dachs D10476",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 82.7586,
+   "fits": false
   },
   {
    "text": "syringe 20ml luer lock x200",
@@ -236,7 +292,9 @@
    "verdict": "wrong",
    "article": "Otter OT-10448",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 77.2727,
+   "fits": false
   },
   {
    "text": "Spritzen Luer Lock",
@@ -244,7 +302,9 @@
    "verdict": "wrong",
    "article": "Otter OT-10448",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 66.6667,
+   "fits": false
   },
   {
    "text": "Spritze 100 ml",
@@ -252,7 +312,9 @@
    "verdict": "wrong",
    "article": "Dachs D10476",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.003,
+   "score": 66.6667,
+   "fits": false
   },
   {
    "text": "Kompressen 10x10 steril",
@@ -260,7 +322,9 @@
    "verdict": "right",
    "article": "Kranich KR10553",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.004,
+   "score": 68.5714,
+   "fits": true
   },
   {
    "text": "Mullkompressen unsteril 7,5 x 7,5 8fach",
@@ -268,7 +332,9 @@
    "verdict": "right",
    "article": "Igel IG10504",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 80.9524,
+   "fits": true
   },
   {
    "text": "Kompressen 5x5 cm steril 12-fach 3 Pack",
@@ -276,7 +342,9 @@
    "verdict": "right",
    "article": "Igel IG10469",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 79.5181,
+   "fits": true
   },
   {
    "text": "Kompressen 10x10",
@@ -284,7 +352,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 51.7241,
+   "fits": false
   },
   {
    "text": "gauze swabs 10 x 20 cm non-sterile",
@@ -292,7 +362,9 @@
    "verdict": "wrong",
    "article": "Otter OT-10560",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 86.6667,
+   "fits": false
   },
   {
    "text": "Blasenkatheter CH14 Silikon",
@@ -300,7 +372,9 @@
    "verdict": "wrong",
    "article": "Dachs D10651",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 64.5161,
+   "fits": false
   },
   {
    "text": "DK 16 Latex 10 St",
@@ -308,7 +382,9 @@
    "verdict": "wrong",
    "article": "Dachs D10630",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 64.0,
+   "fits": false
   },
   {
    "text": "Dauerkatheter Silikon Charr. 18",
@@ -316,7 +392,9 @@
    "verdict": "wrong",
    "article": "Igel IG10686",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 61.0169,
+   "fits": false
   },
   {
    "text": "Blasenkatheter CH 14",
@@ -324,7 +402,9 @@
    "verdict": "wrong",
    "article": "Luchs LX10672",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 80.0,
+   "fits": false
   },
   {
    "text": "Foley catheter silicone 24 Fr",
@@ -332,7 +412,9 @@
    "verdict": "wrong",
    "article": "Otter OT-10651",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 73.913,
+   "fits": false
   },
   {
    "text": "Absaugkatheter 14 CH",
@@ -340,7 +422,9 @@
    "verdict": "right",
    "article": "Kranich KR10686",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 100.0,
+   "fits": true
   },
   {
    "text": "Absaugkatheter Ch 12 200 Stk",
@@ -348,7 +432,9 @@
    "verdict": "wrong",
    "article": "Luchs LX10672",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 91.8919,
+   "fits": false
   },
   {
    "text": "Wundpflaster steril 8x10 selbstklebend",
@@ -356,7 +442,9 @@
    "verdict": "right",
    "article": "Otter OT-10707",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 71.7949,
+   "fits": true
   },
   {
    "text": "Klebeverband steril 10 x 25 cm, 2 Pck",
@@ -364,7 +452,9 @@
    "verdict": "right",
    "article": "Igel IG10728",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 60.4651,
+   "fits": true
   },
   {
    "text": "Infusionsbesteck lichtgeschützt",
@@ -372,7 +462,9 @@
    "verdict": "right",
    "article": "Kranich KR10728",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 70.1299,
+   "fits": true
   },
   {
    "text": "Infusionsgeräte normal, 300 Stück",
@@ -380,7 +472,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10728",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 55.6962,
+   "fits": false
   },
   {
    "text": "Heidelberger Verlängerung 50cm",
@@ -388,7 +482,9 @@
    "verdict": "wrong",
    "article": "Igel IG10770",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.006,
+   "score": 67.6923,
+   "fits": false
   },
   {
    "text": "Verlängerungsleitung 1,5 m",
@@ -396,7 +492,9 @@
    "verdict": "wrong",
    "article": "Kranich KR10742",
    "packs": null,
-   "seconds": 0.006
+   "seconds": 0.005,
+   "score": 86.9565,
+   "fits": false
   },
   {
    "text": "Verlängerung für Perfusor",
@@ -404,7 +502,9 @@
    "verdict": "wrong",
    "article": "Igel IG10749",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 57.6271,
+   "fits": false
   },
   {
    "text": "Mullbinde elastisch 8 cm",
@@ -412,7 +512,9 @@
    "verdict": "wrong",
    "article": "Dachs D10854",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.004,
+   "score": 65.5172,
+   "fits": false
   },
   {
    "text": "Fixierbinde 10cm breit 40 Rollen",
@@ -420,7 +522,9 @@
    "verdict": "right",
    "article": "Igel IG10791",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 72.7273,
+   "fits": true
   },
   {
    "text": "FFP2 Masken 500 St",
@@ -428,7 +532,9 @@
    "verdict": "right",
    "article": "Dachs D10889",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 59.4595,
+   "fits": true
   },
   {
    "text": "OP-Masken Typ IIR",
@@ -436,7 +542,9 @@
    "verdict": "right",
    "article": "Otter OT-10833",
    "packs": null,
-   "seconds": 0.004
+   "seconds": 0.004,
+   "score": 62.2222,
+   "fits": true
   },
   {
    "text": "Händedesinfektion 500ml",
@@ -444,7 +552,9 @@
    "verdict": "right",
    "article": "Dachs D10910",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 77.7778,
+   "fits": true
   },
   {
    "text": "Kittelflasche Händedesinfektion 100 ml, 20 Stück",
@@ -452,7 +562,9 @@
    "verdict": "right",
    "article": "Kranich KR10840",
    "packs": null,
-   "seconds": 0.009
+   "seconds": 0.008,
+   "score": 71.9101,
+   "fits": true
   },
   {
    "text": "EDTA Röhrchen 2,7 ml",
@@ -460,7 +572,9 @@
    "verdict": "right",
    "article": "Otter OT-10903",
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 70.9677,
+   "fits": true
   },
   {
    "text": "Citratröhrchen 3ml 2 Pack",
@@ -468,7 +582,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 50.7937,
+   "fits": false
   },
   {
    "text": "Druckerpapier A4 weiß",
@@ -476,7 +592,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.005,
+   "score": 40.8163,
+   "fits": false
   },
   {
    "text": "Rollstuhl faltbar 45 cm",
@@ -484,7 +602,9 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.005
+   "seconds": 0.004,
+   "score": 47.4576,
+   "fits": false
   }
  ],
  "cut_off": 55.696,
