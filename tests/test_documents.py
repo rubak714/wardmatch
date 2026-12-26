@@ -16,7 +16,7 @@ def test_every_link_to_a_file_works(page):
 
 def test_every_jump_in_the_readme_works():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    titles = re.findall(r"^## (.+)$", text, flags=re.M)
+    titles = re.findall(r"^##+ (.+)$", text, flags=re.M)
     anchors = {re.sub(r"[^\w\s-]", "", t.lower()).replace(" ", "-") for t in titles}
     for jump in re.findall(r"\]\(#([^)]+)\)", text):
         assert jump.replace("%EF%B8%8F", "") in anchors, jump

@@ -43,6 +43,28 @@ These 60 lines were looked at while the rules were written, so the good result s
 | Rules and agent, then compare facts | 45 | 0 | 15 | 35.0 s |
 <!-- dev:end -->
 
+## 🌍 Real product texts
+
+The fictional catalogue is tidy, even with its mistakes. So the rules also had to read real texts from the
+FDA's public device database, for example `GLOVE,SURG,SIGNATURE LTX,ESS,LTX,PF,6`. The FDA's own product code
+is the answer key. There are ten kinds of products, and no company has more than six texts per code.
+
+| 660 unseen texts | Right product | Wrong product | Not recognised |
+|---|---|---|---|
+| rules made for the fictional catalogue | 421 | 37 | 202 |
+| after improving them with 660 other texts | 459 | 29 | 172 |
+
+- **Six of ten was the honest start.** The worst mistake was reading surgical gloves as examination gloves,
+  because the rules expected the words in one order.
+- **Some of the "wrong" ones are not.** The code is coarse: `Blunt Fill Needle` is registered as a syringe,
+  and `BANDAGE,GAUZE` as gauze. Some texts name no product at all, like `Pink, 50/box`.
+- **Only the kind of product was tested,** not every size. American texts, not German ones.
+- The agent was not used here.
+
+```bash
+python scripts/try_real_texts.py unseen
+```
+
 ## 🚧 What these numbers do not show
 
 - **One author.** Claude invented the catalogue, wrote the order lines and wrote the rules. The lines came

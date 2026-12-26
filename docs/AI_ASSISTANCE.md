@@ -10,6 +10,7 @@ separates what is mine, what is not, and what I still have to check.
 | [Coding guidelines](../CLAUDE.md) for the assistant | chose them | the last part was added by Claude | | yes, own choice |
 | Rule: say honestly who did what | set it | | | yes, own rule |
 | Fictional price lists | | Claude | compared with [the truth](../data/truth.csv) | not yet |
+| Test with [real texts](../data/README.md) from the FDA | allowed the download | Claude | stored in the repository | not yet |
 | Python code, web page and tests | | Claude | automatic tests | not yet |
 | Order lines and measurements | | Claude, on a cloud Linux computer | stored in [`eval/results`](../eval/results) | not yet |
 | [Decisions](02-decisions.md), [debug log](04-debug-log.md) and the other texts | | Claude, first version | links are tested | not yet |

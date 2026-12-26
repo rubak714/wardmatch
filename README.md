@@ -11,13 +11,13 @@ one computer, without an API key, for 0 €.
 ![FastAPI](https://img.shields.io/badge/fastapi-server-009688?logo=fastapi&logoColor=white)
 ![Qwen3 4B with Ollama](https://img.shields.io/badge/model-Qwen3%204B%20local-6D28D9?logo=ollama&logoColor=white)
 ![SQLite](https://img.shields.io/badge/sqlite-search-003B57?logo=sqlite&logoColor=white)
-![Fictional data](https://img.shields.io/badge/data-fictional-BE185D)
+![Fictional catalogue](https://img.shields.io/badge/catalogue-fictional-BE185D)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F766E)](LICENSE)
 
 ![The review desk: a list of order lines on the left, one line with its proven details and the fitting articles on the right](docs/screenshots/desk.png)
 
 > [!IMPORTANT]
-> **All suppliers, articles, prices and order lines are invented.** This is a prototype. It is not medical
+> **The suppliers, articles, prices and order lines are invented.** Only one [test](#-and-with-real-texts) uses real texts. This is a prototype. It is not medical
 > advice and has no connection to any company. An AI assistant built it, and I say
 > [exactly which parts](docs/AI_ASSISTANCE.md).
 
@@ -140,6 +140,19 @@ The exam has 100 order lines, written and committed before the matcher existed. 
 with typing errors, and it also guesses. The numbers are from before the fixes that followed. Claude wrote the catalogue, the exam and the rules, so real
 wards would score lower. [How it was measured, and what it does not show](docs/05-evaluation.md)
 
+### 🌍 And with real texts?
+
+The rules also had to name the product in 660 unseen texts from the FDA's public device database, like
+`GLOVE,SURG,SIGNATURE LTX,ESS,LTX,PF,6`:
+
+| Rules | Right product | Wrong product | Not recognised |
+|---|---|---|---|
+| made for the fictional catalogue | 421 | 37 | 202 |
+| improved with 660 other real texts | 459 | 29 | 172 |
+
+Real texts are much harder than invented ones. This is the most useful number on this page.
+[What counts as wrong here](docs/05-evaluation.md#-real-product-texts)
+
 ## 🧹 The price lists
 
 `wardmatch clean` reads the five files and says what is wrong with them:
@@ -187,7 +200,7 @@ With alternatives, and when to change them: [decisions](docs/02-decisions.md)
 | "Slip tip" was silently ignored, and a syringe with the wrong tip was offered | the exam | every unused word is shown |
 | "Katheter CH 14" became a suction catheter, by a guess | the exam | not solved, so a person checks everything the agent has read |
 
-All eight: [debug log](docs/04-debug-log.md)
+All nine: [debug log](docs/04-debug-log.md)
 
 ## 🏥 What it has to do with real work
 
@@ -206,8 +219,7 @@ All eight: [debug log](docs/04-debug-log.md)
 - No login, so it belongs on one computer. More: [security](SECURITY.md)
 - The agent can still guess the kind of product. A line also takes it several seconds on a normal computer.
 
-**Next:** real product texts from the public [AccessGUDID](https://accessgudid.nlm.nih.gov) device database,
-and an exam written by a person.
+**Next:** an exam written by a person, and real German product texts.
 
 ## 🙋 Who made this
 
@@ -221,7 +233,7 @@ have done myself is in [my contribution](docs/03-my-contribution.md), and most o
 ```
 wardmatch/   cleaning, rules, agent, matching, search, server
 web/         the review desk in React and TypeScript
-data/        five fictional price lists, and the truth about them
+data/        five fictional price lists, the truth about them, and real texts from the FDA
 eval/        the order lines of the exam, and all results
 scripts/     make the catalogue, the diagram and the results page
 tests/       automatic tests

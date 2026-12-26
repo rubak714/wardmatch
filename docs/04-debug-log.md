@@ -1,6 +1,6 @@
 # 🐞 Debug log
 
-Eight real mistakes of this project, all from 26 December 2026, in the order they were found. Claude found and
+Nine real mistakes of this project, all from 26 December 2026, in the order they were found. Claude found and
 fixed them, and wrote this page. My own entries come below, when I have some.
 
 | # | What it looked like | What it really was | Found by | What changed |
@@ -14,6 +14,8 @@ fixed them, and wrote this page. My own entries come below, when I have some.
 
 | 7 | "Spritzen, die großen" (the big ones) became 10 ml | the agent estimated, and "großen" is really in the line | the exam | a number must stand in the line |
 | 8 | "Katheter CH 14" became a suction catheter | the agent guessed the kind of product | the exam | **not solved.** But a match that the agent has read is no longer called ready, a person has to check it |
+
+| 9 | `Gloves, Surgical, Latex` became examination gloves | the rules expected "surgical glove" in this order | 660 real texts from the FDA | the order does not matter any more |
 
 ## 🔍 Number 6, the quiet one
 
