@@ -6,10 +6,12 @@ in match.py. Two things keep it honest:
 
 1. The tools are a JSON schema, built for each line. Details and values that do not exist in the
    catalogue cannot even be written.
-2. Every detail needs a quote from the line, and each piece of the line proves one detail only.
+2. Every detail needs a quote from the line. Each piece of the line proves one detail only, and
+   numbers must be the same.
 """
 
 import json
+import re
 
 from . import models
 from .attributes import REQUIRED, Detail, Reading, blank, fold, read
@@ -142,6 +144,11 @@ class Agent:
             start = fold(reading.rest).find(fold(quote)) if quote else -1
             if start < 0:
                 problems.append(f"{quote!r} in the line does not prove: {LABELS[name]}.")
+                continue
+            # The agent may read numbers, but not convert them: it once made 10x10 cm of 2x2 inch.
+            numbers = re.findall(r"\d+(?:\.\d+)?", fold(quote))
+            if numbers and not set(re.findall(r"\d+(?:\.\d+)?", detail["value"])) <= set(numbers):
+                problems.append(f"{quote!r} is not {detail['value']}.")
                 continue
             reading.details[name] = Detail(detail["value"], quote)
             reading.rest = blank(reading.rest, start, start + len(quote))

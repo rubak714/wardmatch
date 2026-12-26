@@ -76,6 +76,12 @@ def test_a_quote_from_the_catalogue_is_no_proof(agent, says):
     assert match("Venflon", agent.articles, agent).outcome == "ask"
 
 
+def test_the_agent_does_not_convert_units(agent, says):
+    """Another real answer of Qwen3 4B. 2x2 inch are 5x5 cm."""
+    says(report("gauze", size_cm=("2x2 inch", "10x10")), ASK)
+    assert match("Mullkompresse 2x2 inch sterile", agent.articles, agent).outcome == "ask"
+
+
 def test_the_rules_win_against_the_agent(agent, says):
     says(report("exam_glove", size=("M", "L"), material=("nitirl", "nitrile")))
     assert match("Handschuh nitirl M", agent.articles, agent).reading.values["size"] == "M"
