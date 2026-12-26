@@ -42,7 +42,7 @@
    "verdict": "wrong",
    "article": "Otter OT-10007",
    "packs": null,
-   "seconds": 0.006,
+   "seconds": 0.005,
    "score": 58.3333,
    "fits": false
   },
@@ -252,7 +252,7 @@
    "verdict": "wrong",
    "article": "Dachs D10462",
    "packs": null,
-   "seconds": 0.006,
+   "seconds": 0.007,
    "score": 62.5,
    "fits": false
   },
@@ -262,7 +262,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.003,
+   "seconds": 0.004,
    "score": 54.5455,
    "fits": true
   },
@@ -312,7 +312,7 @@
    "verdict": "wrong",
    "article": "Dachs D10476",
    "packs": null,
-   "seconds": 0.003,
+   "seconds": 0.004,
    "score": 66.6667,
    "fits": false
   },
@@ -322,7 +322,7 @@
    "verdict": "right",
    "article": "Kranich KR10553",
    "packs": null,
-   "seconds": 0.004,
+   "seconds": 0.005,
    "score": 68.5714,
    "fits": true
   },
@@ -482,7 +482,7 @@
    "verdict": "wrong",
    "article": "Igel IG10770",
    "packs": null,
-   "seconds": 0.006,
+   "seconds": 0.007,
    "score": 67.6923,
    "fits": false
   },
