@@ -82,6 +82,12 @@ def test_the_agent_does_not_convert_units(agent, says):
     assert match("Mullkompresse 2x2 inch sterile", agent.articles, agent).outcome == "ask"
 
 
+def test_the_agent_does_not_estimate_numbers(agent, says):
+    """From the exam: "the big syringes" became 10 ml."""
+    says(report("syringe", volume_ml=("großen", "10")), ASK)
+    assert match("Spritzen, die großen", agent.articles, agent).outcome == "ask"
+
+
 def test_the_rules_win_against_the_agent(agent, says):
     says(report("exam_glove", size=("M", "L"), material=("nitirl", "nitrile")))
     assert match("Handschuh nitirl M", agent.articles, agent).reading.values["size"] == "M"
