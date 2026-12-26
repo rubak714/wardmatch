@@ -73,7 +73,7 @@ DIAMETERS = {
                "0.55": "24", "0.5": "25", "0.45": "26", "0.4": "27", "0.3": "30"},
 }  # fmt: skip
 
-NUMBER = r"(?<![\d.])(\d+(?:\.\d+)?)"
+NUMBER = r"(?<!\d)(?<!\d\.)(\d+(?:\.\d+)?)"
 AREA = NUMBER + r" ?(?:cm)? ?x ?(\d+(?:\.\d+)?)"
 LATEX_FREE = r"latex[- ]?(?:frei|free|fr\.|allerg)"
 LATEX = r"latex(?![- ]?(?:frei|free|fr\.|allerg))"
@@ -93,14 +93,14 @@ def gauge_rules(category):
     return [
         (r"(?<![\d.x])(\d\d) ?(?:g\b|gauge)", lambda m: m[1]),
         (r"\bg ?(\d\d)\b", lambda m: m[1]),
-        (r"(?<![\d.])(\d\.\d+)(?= ?(?:mm|x))", lambda m: diameters.get(plain(m[1]))),
+        (r"(?<!\d)(?<!\d\.)(\d\.\d+)(?= ?(?:mm|x))", lambda m: diameters.get(plain(m[1]))),
         *COLOURS[category].items(),
     ]
 
 
 CH_RULES = [
     (r"\b(?:ch|charr?\w*\.?|fr|dk)\.? ?(\d+)", lambda m: m[1]),
-    (r"(?<![\d.])(\d+) ?(?:ch\b|charr|fr\b|er\b)", lambda m: m[1]),
+    (r"(?<!\d)(?<!\d\.)(\d+) ?(?:ch\b|charr|fr\b|er\b)", lambda m: m[1]),
     *CH_COLOURS.items(),
 ]
 VOLUME_RULES = [
@@ -122,29 +122,29 @@ RULES = {
     "surgical_glove": {
         "material": [(rf"polyisopren|{LATEX_FREE}", "polyisoprene"), (LATEX, "latex")],
         "size": [(r"\b(\d) 1/2", lambda m: f"{m[1]}.5"),
-                 (r"(?<![\d.])(\d(?:\.\d)?)(?![\d./]| 1/2)", lambda m: f"{float(m[1]):.1f}")],
+                 (r"(?<!\d)(?<!\d\.)(\d(?:\.\d)?)(?![\d./]| 1/2)", lambda m: f"{float(m[1]):.1f}")],
     },
     "iv_cannula": {
         "gauge": gauge_rules("iv_cannula"),
         "port": [(r"(?:ohne|without|\bo\.) ?(?:port|zuspritz\w*)", "no"),
-                 (r"(?<!ohne )(?<!without )(?<!\bo\.)(?:port\b|zuspritz\w*)", "yes")],
+                 (r"port\b|zuspritz\w*", "yes")],
         "safety": [(r"safety|sicherheit\w*", "yes")],
     },
     "needle": {
         "gauge": gauge_rules("needle"),
-        "length_mm": [(r"(?<![\d.])(\d\d) ?mm", lambda m: m[1]),
+        "length_mm": [(r"(?<!\d)(?<!\d\.)(\d\d) ?mm", lambda m: m[1]),
                       (r"\dx? ?x ?(\d\d)\b", lambda m: m[1])],
     },
     "syringe": {
-        "volume_ml": [*VOLUME_RULES, (r"(?<![\d.])(\d+)er\b", lambda m: m[1])],
+        "volume_ml": [*VOLUME_RULES, (r"(?<!\d)(?<!\d\.)(\d+)er\b", lambda m: m[1])],
         "tip": [(r"luer[- ]?lock|\bll\b", "luer_lock"),
                 (r"luer(?![- ]?lock)(?:[- ]?slip)?", "luer_slip")],
     },
     "gauze": {
         "size_cm": [(AREA, area)],
         "sterile": [(NOT_STERILE, "no"),
-                    (r"(?<!non-)(?<!non )(?<!nicht )\bst(?:eril\w*|\.)", "yes")],
-        "ply": [(r"(?<![\d.])(\d+)[- ]?(?:fach|ply|f\b)", lambda m: m[1])],
+                    (r"\bst(?:eril\w*|\.)", "yes")],
+        "ply": [(r"(?<!\d)(?<!\d\.)(\d+)[- ]?(?:fach|ply|f\b)", lambda m: m[1])],
     },
     "foley_catheter": {
         "ch": CH_RULES,
@@ -221,12 +221,14 @@ def read(text):
             break
     reading.category = next((c for c, p in CATEGORIES if re.search(p, folded)), None)
     for name, rules in RULES.get(reading.category, {}).items():
-        found = {}
+        found, rest = {}, folded
         for pattern, value in rules:
-            for m in re.finditer(pattern, folded):
+            for m in re.finditer(pattern, rest):
                 v = value(m) if callable(value) else value
                 if v:
                     found.setdefault(v, text[m.start() : m.end()].strip())
+                    # Read once is enough: the "Port" in "ohne Port" is not a port.
+                    rest = rest[: m.start()] + " " * len(m[0]) + rest[m.end() :]
         if len(found) == 1:
             ((value, quote),) = found.items()
             reading.details[name] = Detail(value, quote)
