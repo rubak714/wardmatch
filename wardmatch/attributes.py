@@ -39,18 +39,20 @@ CATEGORIES = [
     ("dressing", r"pflaster|wundverb|klebeverb|wound dressing|adhesive dressing"),
     ("extension_line", r"verlangerung|verl\.|extension line|heidelberger"),
     ("suction_catheter", r"absaug|suction"),
-    ("foley_catheter", r"blasen\w*kath|ballonkath|dauerkath|\bdk\b|foley|urinary cath"),
-    ("blood_tube", r"rohrchen|roehr|blood collection|monovette"),
+    ("foley_catheter", r"blasen\w*kath|ballonkath|dauerkath|\bdk\b ?(?:\d|ch|silik|latex|fur)|foley|urinary cath"),
+    ("blood_tube", r"rohrchen|roehr|blood collection|monovette|\btube\b.*(?:edta|serum|heparin|citrate)"),
     ("hand_sanitizer", r"hae?ndedes|hand (?:rub|disinf|sanit)"),
-    ("surgical_glove", r"\bop[- ]?handsch|surgical glove|\bsteril\w* (?:\w+ )?(?:handsch|glove)"
-                       r"|handschuhe? \bsteril"),
-    ("exam_glove", r"handsch|glove"),
-    ("syringe", r"(?<!zu)spritze|syringe"),
+    ("surgical_glove", r"\bop[- ]?handsch|\bsurg.*glove|glove.*\bsurg|handschuhe? \bsteril"
+                       r"|(?<!non )(?<!non-)(?<!nicht )\bsteril\w* (?:\w+ )?(?:handsch|glove)"),
+    ("exam_glove", r"handsch|glove|\bglv\b|(?:nitrile|latex|vinyl).*\bexam|\bexam.*(?:nitrile|latex|vinyl)"),
+    # "Syringe with needle" is a syringe, "needle for syringes" is a needle.
+    ("needle", r"^(?!.*needle ?less)(?:(?!spritze|syr).)*needle"),
+    ("syringe", r"(?<!zu)spritze|syringe|\bsyr\b"),
     ("iv_cannula", r"viggo|braunule|flexule|venule|verweilkan|venenkath|\bvvk\b"
-                   r"|\biv (?:cannula|catheter)"),
+                   r"|\bi\.?v\.? ?(?:cannula|catheter)|peripheral.*catheter"),
     ("needle", r"kanule|kan\.|needle|nadel"),
     ("bandage", r"binde|bandage"),
-    ("gauze", r"kompr|gauze|\bmull"),
+    ("gauze", r"kompr|gauze|sponge|\bmull"),
     ("infusion_set", r"infusion|\binf\.|giving set"),
     ("mask", r"mask|mundschutz|mund-nasen|ffp\d"),
 ]  # fmt: skip

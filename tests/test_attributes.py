@@ -76,5 +76,12 @@ def test_a_word_without_influence_is_reported():
     assert read(text).unused_words(text) == ["hellblau"]
 
 
+def test_real_texts_from_the_fda():
+    assert read("GLOVE,SURG,SIGNATURE LTX,ESS,LTX,PF,6").category == "surgical_glove"
+    assert read("911 POWDER FREE NITRILE NON STERILE GLOVES - PURPLE").category == "exam_glove"
+    assert read("Safety hypodermic needle without syringe").category == "needle"
+    assert read("1 mL Syringe with Hypodermic Safety Needle").category == "syringe"
+
+
 def test_slip_tip():
     assert read("10 cc syringe slip tip").values["tip"] == "luer_slip"
