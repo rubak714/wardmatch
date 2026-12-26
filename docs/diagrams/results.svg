@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d" fill="#111827"><title id="t">What happens to 100 unseen order lines</title><desc id="d">Similar letters: {&#x27;right&#x27;: 28, &#x27;wrong&#x27;: 34, &#x27;person&#x27;: 38}; Similar meaning (embeddings): {&#x27;right&#x27;: 33, &#x27;wrong&#x27;: 55, &#x27;person&#x27;: 12}; Rules, then compare facts: {&#x27;right&#x27;: 66, &#x27;wrong&#x27;: 1, &#x27;person&#x27;: 33}; Rules and agent, then compare facts: {&#x27;right&#x27;: 70, &#x27;wrong&#x27;: 3, &#x27;person&#x27;: 27}</desc><rect x="1" y="1" width="1198" height="408" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/><text x="36" y="40" font-size="20" font-weight="700">What happens to 100 unseen order lines</text><text x="340" y="123" text-anchor="end" font-size="16">Similar letters</text>
+<rect x="360" y="96" width="216.4" height="42" rx="4" fill="#15803D"/>
+<text x="468.2" y="123" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">28</text>
+<rect x="578.4" y="96" width="294.4" height="42" rx="4" fill="#F59E0B"/>
+<text x="725.5999999999999" y="123" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">38</text>
+<rect x="874.8" y="96" width="263.2" height="42" rx="4" fill="#B91C1C"/>
+<text x="1006.4" y="123" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">34</text>
+<text x="340" y="199" text-anchor="end" font-size="16">Similar meaning (embeddings)</text>
+<rect x="360" y="172" width="255.39999999999998" height="42" rx="4" fill="#15803D"/>
+<text x="487.7" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">33</text>
+<rect x="617.4" y="172" width="91.6" height="42" rx="4" fill="#F59E0B"/>
+<text x="663.1999999999999" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">12</text>
+<rect x="711.0" y="172" width="427.0" height="42" rx="4" fill="#B91C1C"/>
+<text x="924.5" y="199" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">55</text>
+<text x="340" y="275" text-anchor="end" font-size="16">Rules, then compare facts</text>
+<rect x="360" y="248" width="512.8" height="42" rx="4" fill="#15803D"/>
+<text x="616.4" y="275" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">66</text>
+<rect x="874.8" y="248" width="255.39999999999998" height="42" rx="4" fill="#F59E0B"/>
+<text x="1002.5" y="275" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">33</text>
+<rect x="1132.1999999999998" y="248" width="5.8" height="42" rx="4" fill="#B91C1C"/>
+<text x="1143.9999999999998" y="275" font-size="16" font-weight="700" fill="#B91C1C">1</text>
+<text x="340" y="351" text-anchor="end" font-size="16">Rules and agent, then compare facts</text>
+<rect x="360" y="324" width="544.0" height="42" rx="4" fill="#15803D"/>
+<text x="632.0" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">70</text>
+<rect x="906.0" y="324" width="208.6" height="42" rx="4" fill="#F59E0B"/>
+<text x="1010.3" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">27</text>
+<rect x="1116.6" y="324" width="21.4" height="42" rx="4" fill="#B91C1C"/>
+<text x="1127.3" y="351" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+<rect x="360" y="54" width="16" height="16" rx="4" fill="#15803D"/>
+<text x="383" y="67" font-size="14">right article</text>
+<rect x="550" y="54" width="16" height="16" rx="4" fill="#F59E0B"/>
+<text x="573" y="67" font-size="14">left to a person</text>
+<rect x="740" y="54" width="16" height="16" rx="4" fill="#B91C1C"/>
+<text x="763" y="67" font-size="14">wrong article</text></svg>

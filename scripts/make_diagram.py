@@ -81,7 +81,7 @@ box(
     "Agent, only for what is left",
     "may report, search the catalogue, or give up",
     "every detail needs a quote from the line",
-    "one quote proves one detail, numbers stay the same",
+    "one quote proves one detail, a person checks the result",
 )
 arrow("M406 392V462", "something missing", 476, 432)
 arrow("M740 468V350H838", "proven details", 800, 432)
