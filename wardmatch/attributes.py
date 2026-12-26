@@ -74,7 +74,7 @@ DIAMETERS = {
 }  # fmt: skip
 
 NUMBER = r"(?<!\d)(?<!\d\.)(\d+(?:\.\d+)?)"
-AREA = NUMBER + r" ?(?:cm)? ?x ?(\d+(?:\.\d+)?)"
+AREA = NUMBER + r" ?(?:cm)? ?x ?(\d+(?:\.\d+)?)(?![\d.]| ?(?:inch|zoll|\"))"
 LATEX_FREE = r"latex[- ]?(?:frei|free|fr\.|allerg)"
 LATEX = r"latex(?![- ]?(?:frei|free|fr\.|allerg))"
 
@@ -191,6 +191,7 @@ class Reading:
     details: dict[str, Detail] = field(default_factory=dict)
     unclear: dict[str, list[str]] = field(default_factory=dict)  # details with two different values
     quantity: tuple[str, int] | None = None  # ("packs", 3) or ("pieces", 200)
+    rest: str = ""  # the line without everything that was understood
 
     @property
     def values(self):
@@ -210,25 +211,37 @@ def fold(text):
     return re.sub(r"(?<=\d),(?=\d)", ".", text.translate(FOLD))
 
 
-def read(text):
+def blank(text, start, end):
+    return text[:start] + " " * (end - start) + text[end:]
+
+
+def read(text, category=None):
+    """Read a line. The kind of product is found by the rules, unless somebody else knows it."""
     folded = fold(text)
-    reading = Reading()
+    reading = Reading(category=category, rest=text)
     for unit, pattern in QUANTITY:
         if m := re.search(pattern, folded):
             reading.quantity = (unit, int(m[1]))
             # The number of packs must not be read as a size.
-            folded = folded[: m.start()] + " " * len(m[0]) + folded[m.end() :]
+            folded = blank(folded, *m.span())
+            reading.rest = blank(reading.rest, *m.span())
             break
-    reading.category = next((c for c, p in CATEGORIES if re.search(p, folded)), None)
+    if category is None:
+        for name, pattern in CATEGORIES:
+            if m := re.search(pattern, folded):
+                reading.category = name
+                reading.rest = blank(reading.rest, *m.span())
+                break
     for name, rules in RULES.get(reading.category, {}).items():
-        found, rest = {}, folded
+        found, left = {}, folded
         for pattern, value in rules:
-            for m in re.finditer(pattern, rest):
+            for m in re.finditer(pattern, left):
                 v = value(m) if callable(value) else value
                 if v:
                     found.setdefault(v, text[m.start() : m.end()].strip())
                     # Read once is enough: the "Port" in "ohne Port" is not a port.
-                    rest = rest[: m.start()] + " " * len(m[0]) + rest[m.end() :]
+                    left = blank(left, *m.span())
+                    reading.rest = blank(reading.rest, *m.span())
         if len(found) == 1:
             ((value, quote),) = found.items()
             reading.details[name] = Detail(value, quote)

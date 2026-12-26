@@ -59,3 +59,12 @@ def test_every_quote_is_part_of_the_line():
     text = "Größe M, Nitrilhandschuhe für Straße"
     assert len(fold(text)) == len(text)
     assert [d.quote for d in read(text).details.values()] == ["Nitril", "M"]
+
+
+def test_inches_are_not_centimetres():
+    for text in ("Mullkompresse 2x2 inch steril", "gauze 12x12 inch sterile"):
+        assert "size_cm" not in read(text).details
+
+
+def test_what_the_rules_understood_is_no_longer_available():
+    assert read("Nitirl Handschuhe M 5 Pack").rest.split() == ["Nitirl", "uhe"]
