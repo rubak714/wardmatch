@@ -1,0 +1,61 @@
+text|expect|category|attributes|quantity
+Nitrilhandschuhe Gr. M, 5 Pack|match|exam_glove|material=nitrile;size=M|packs=5
+Handschuhe Nitril L 400 St|match|exam_glove|material=nitrile;size=L|pieces=400
+U-Handschuhe Latex S puderfrei|match|exam_glove|material=latex;size=S|
+exam gloves nitrile medium 3 boxes|match|exam_glove|material=nitrile;size=M|packs=3
+Vinylhandschuhe Größe XL|match|exam_glove|material=vinyl;size=XL|
+Einmalhandschuhe Nitril|ask|exam_glove|material=nitrile|
+Handschuhe Größe M 10 Pck|ask|exam_glove|size=M|packs=10
+OP-Handschuhe 7,5 latexfrei|match|surgical_glove|material=polyisoprene;size=7.5|
+sterile OP Handschuhe Latex Gr 7|match|surgical_glove|material=latex;size=7.0|
+OP-Handschuhe Latex Gr. 9,5|none|surgical_glove|material=latex;size=9.5|
+Viggo grün 100 St.|match|iv_cannula|gauge=18|pieces=100
+Venenverweilkanüle rosa mit Port|match|iv_cannula|gauge=20;port=yes|
+VVK 22G blau|match|iv_cannula|gauge=22|
+Braunüle 18G Safety|match|iv_cannula|gauge=18;safety=yes|
+Flexüle orange, 1 Pck|match|iv_cannula|gauge=14|packs=1
+IV cannula 20G without port, safety, 200 pcs|match|iv_cannula|gauge=20;port=no;safety=yes|pieces=200
+Viggos bitte nachbestellen|ask|iv_cannula||
+Venenverweilkanüle 26G violett|none|iv_cannula|gauge=26|
+Kanülen gelb 0,9 x 40|match|needle|gauge=20;length_mm=40|
+Kanüle 21G x 40 mm grün 2 Pack|match|needle|gauge=21;length_mm=40|packs=2
+Injektionskanüle 23G 30mm|match|needle|gauge=23;length_mm=30|
+needle 25G x 16 mm|match|needle|gauge=25;length_mm=16|
+Aufziehkanüle 18G 40mm|match|needle|gauge=18;length_mm=40|
+Einmalkanülen 30G 13 mm|none|needle|gauge=30;length_mm=13|
+Spritzen 10ml Luer Lock 100 Stück|match|syringe|volume_ml=10;tip=luer_lock|pieces=100
+10er Spritzen|match|syringe|volume_ml=10|
+Perfusorspritze 50 ml LL|match|syringe|volume_ml=50;tip=luer_lock|
+Spritze 5 ml Luer|match|syringe|volume_ml=5;tip=luer_slip|
+syringe 20ml luer lock x200|match|syringe|volume_ml=20;tip=luer_lock|pieces=200
+Spritzen Luer Lock|ask|syringe|tip=luer_lock|
+Spritze 100 ml|none|syringe|volume_ml=100|
+Kompressen 10x10 steril|match|gauze|size_cm=10x10;sterile=yes|
+Mullkompressen unsteril 7,5 x 7,5 8fach|match|gauze|size_cm=7.5x7.5;sterile=no;ply=8|
+Kompressen 5x5 cm steril 12-fach 3 Pack|match|gauze|size_cm=5x5;sterile=yes;ply=12|packs=3
+Kompressen 10x10|ask|gauze|size_cm=10x10|
+gauze swabs 10 x 20 cm non-sterile|match|gauze|size_cm=10x20;sterile=no|
+Blasenkatheter CH14 Silikon|match|foley_catheter|ch=14;material=silicone|
+DK 16 Latex 10 St|match|foley_catheter|ch=16;material=latex|pieces=10
+Dauerkatheter Silikon Charr. 18|none|foley_catheter|ch=18;material=silicone|
+Blasenkatheter CH 14|ask|foley_catheter|ch=14|
+Foley catheter silicone 24 Fr|none|foley_catheter|ch=24;material=silicone|
+Absaugkatheter 14 CH|match|suction_catheter|ch=14|
+Absaugkatheter Ch 12 200 Stk|match|suction_catheter|ch=12|pieces=200
+Wundpflaster steril 8x10 selbstklebend|match|dressing|size_cm=8x10|
+Klebeverband steril 10 x 25 cm, 2 Pck|match|dressing|size_cm=10x25|packs=2
+Infusionsbesteck lichtgeschützt|match|infusion_set|light_protected=yes|
+Infusionsgeräte normal, 300 Stück|match|infusion_set|light_protected=no|pieces=300
+Heidelberger Verlängerung 50cm|match|extension_line|length_cm=50|
+Verlängerungsleitung 1,5 m|match|extension_line|length_cm=150|
+Verlängerung für Perfusor|ask|extension_line||
+Mullbinde elastisch 8 cm|match|bandage|width_cm=8|
+Fixierbinde 10cm breit 40 Rollen|match|bandage|width_cm=10|pieces=40
+FFP2 Masken 500 St|match|mask|mask_type=FFP2|pieces=500
+OP-Masken Typ IIR|match|mask|mask_type=IIR|
+Händedesinfektion 500ml|match|hand_sanitizer|volume_ml=500|
+Kittelflasche Händedesinfektion 100 ml, 20 Stück|match|hand_sanitizer|volume_ml=100|pieces=20
+EDTA Röhrchen 2,7 ml|match|blood_tube|additive=edta;volume_ml=2.7|
+Citratröhrchen 3ml 2 Pack|match|blood_tube|additive=citrate;volume_ml=3|packs=2
+Druckerpapier A4 weiß|none|||
+Rollstuhl faltbar 45 cm|none|||
