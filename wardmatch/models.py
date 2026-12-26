@@ -33,11 +33,13 @@ def embed_query(text):
     return embed([QUERY + text])[0]
 
 
-def chat(messages, tools):
-    return ollama.chat(
+def chat(messages, schema):
+    """One answer as JSON. Ollama only lets the model write what the schema allows."""
+    response = ollama.chat(
         CHAT_MODEL,
         messages,
-        tools=tools,
-        options={"temperature": 0, "seed": 1, "num_ctx": 4096, "num_predict": 400},
+        format=schema,
+        options={"temperature": 0, "seed": 1, "num_ctx": 4096, "num_predict": 200},
         keep_alive="30m",
     )
+    return response.message.content
