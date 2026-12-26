@@ -83,3 +83,8 @@ def test_a_suggestion_shows_what_does_not_fit(desk):
     result = desk.solve("Blasenkatheter Silikon CH 24")
     assert result["outcome"] == "none"
     assert any(not c["ok"] for c in result["closest"][0]["checks"])
+
+
+def test_a_difference_that_the_line_does_not_mention_is_shown(desk):
+    assert desk.solve("Viggo grün mit Port")["unsaid"] == ["safety version"]
+    assert desk.solve("Absaugkatheter CH 14")["unsaid"] == []

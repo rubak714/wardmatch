@@ -66,7 +66,7 @@ def decide(reading, articles):
         return Result("ask", reading, f"The line says two different things: {names}.")
     if reading.missing:
         names = " and ".join(LABELS[n] for n in reading.missing)
-        return Result("ask", reading, f"Please ask the ward for: {names}.")
+        return Result("ask", reading, f"Missing: {names}.")
     fitting = [
         a
         for a in articles
@@ -76,7 +76,9 @@ def decide(reading, articles):
         return Result("none", reading, "No article in the catalogue has all of these details.")
     fitting.sort(key=lambda a: a.piece_price)
     offers = [Offer(a, packs_needed(reading.quantity, a.pack)) for a in fitting]
-    return Result("match", reading, "Every detail is the same.", offers)
+    suppliers = len({a.supplier for a in fitting})
+    message = f"{len(offers)} fitting articles from {suppliers} suppliers."
+    return Result("match", reading, message, offers)
 
 
 def allowed_details(category):

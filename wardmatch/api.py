@@ -42,7 +42,7 @@ def work(desk, store, wake, stop):
             log.exception("line %s failed", line["id"])
             result = {"outcome": "ask", "message": "Something went wrong. Please check by hand.",
                       "read_by": "rules", "category": None, "quantity": None,
-                      "details": [], "offers": [], "closest": []}  # fmt: skip
+                      "details": [], "unsaid": [], "offers": [], "closest": []}  # fmt: skip
         store.propose(line["id"], result["outcome"] == "match", result)
 
 

@@ -8,6 +8,7 @@ import numpy as np
 
 from . import models
 from .agent import Agent
+from .attributes import OPTIONAL
 from .clean import load
 from .match import LABELS, compare, match
 from .search import Search
@@ -51,9 +52,19 @@ class Desk:
                 {"label": LABELS[n], "value": d.value, "quote": d.quote}
                 for n, d in reading.details.items()
             ],
+            "unsaid": self.unsaid(reading, result.offers),
             "offers": offers,
             "closest": [self.describe(a, reading) for a in closest],
         }
+
+    def unsaid(self, reading, offers):
+        """Details that the line does not mention, although the fitting articles differ in them."""
+        return [
+            LABELS[name]
+            for name in OPTIONAL.get(reading.category, ())
+            if name not in reading.details
+            and len({o.article.details.get(name) for o in offers}) > 1
+        ]
 
     def describe(self, article, reading, packs=None):
         return {

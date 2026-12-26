@@ -60,7 +60,10 @@ export function Detail({ line, result, answer }: Props) {
         )}
       </dl>
 
-      <h2>{result.offers.length ? "Equal articles, cheapest per piece first" : "Similar articles, not a match"}</h2>
+      <h2>{result.offers.length ? "Fitting articles, cheapest per piece first" : "Similar articles, not a match"}</h2>
+      {result.unsaid.length > 0 && (
+        <p className="unsaid">The line does not mention: {result.unsaid.join(", ")}. The articles differ there.</p>
+      )}
       <div className="scroll">
         <table>
           <thead>
