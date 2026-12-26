@@ -52,6 +52,7 @@ class Desk:
                 {"label": LABELS[n], "value": d.value, "quote": d.quote}
                 for n, d in reading.details.items()
             ],
+            "unused": reading.unused_words(text),
             "unsaid": self.unsaid(reading, result.offers),
             "offers": offers,
             "closest": [self.describe(a, reading) for a in closest],

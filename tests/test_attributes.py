@@ -68,3 +68,13 @@ def test_inches_are_not_centimetres():
 
 def test_what_the_rules_understood_is_no_longer_available():
     assert read("Nitirl Handschuhe M 5 Pack").rest.split() == ["Nitirl", "uhe"]
+
+
+def test_a_word_without_influence_is_reported():
+    """The exam found "slip tip" silently ignored, and a Luer lock syringe was offered."""
+    text = "10 ml syringe bitte hellblau"
+    assert read(text).unused_words(text) == ["bitte", "hellblau"]
+
+
+def test_slip_tip():
+    assert read("10 cc syringe slip tip").values["tip"] == "luer_slip"

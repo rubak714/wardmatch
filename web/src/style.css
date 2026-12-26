@@ -106,3 +106,4 @@ td small { display: block; color: var(--soft); }
   nav { grid-template-columns: repeat(2, 1fr); }
 }
 .unsaid { margin: 0 0 6px; color: var(--ask); }
+.unused { margin: 10px 0 0; color: var(--ask); }

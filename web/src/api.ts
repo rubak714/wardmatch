@@ -21,6 +21,7 @@ export type Result = {
   category: string | null;
   quantity: ["packs" | "pieces", number] | null;
   details: { label: string; value: string; quote: string }[];
+  unused: string[]; // words of the line that had no influence
   unsaid: string[]; // the fitting articles differ here, and the line does not mention it
   offers: Article[];
   closest: Article[];

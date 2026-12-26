@@ -59,6 +59,11 @@ export function Detail({ line, result, answer }: Props) {
           </div>
         )}
       </dl>
+      {result.unused.length > 0 && (
+        <p className="unused">
+          Words that had no influence: <strong>{result.unused.join(", ")}</strong>
+        </p>
+      )}
 
       <h2>{result.offers.length ? "Fitting articles, cheapest per piece first" : "Similar articles, not a match"}</h2>
       {result.unsaid.length > 0 && (

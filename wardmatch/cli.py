@@ -35,6 +35,8 @@ def match(args):
     print(f"{result['outcome'].upper()}  {result['message']}  (read by: {result['read_by']})")
     for d in result["details"]:
         print(f"  {d['label']}: {d['value']}  because it says {d['quote']!r}")
+    if result["unused"]:
+        print(f"  not used: {', '.join(result['unused'])}")
     for o in result["offers"][:5]:
         packs = f"{o['packs']} x " if o["packs"] else ""
         price = f"{o['pack']} per pack, {o['piece_price']:.3f} EUR each"

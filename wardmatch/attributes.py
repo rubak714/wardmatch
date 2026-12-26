@@ -138,7 +138,7 @@ RULES = {
     "syringe": {
         "volume_ml": [*VOLUME_RULES, (r"(?<!\d)(?<!\d\.)(\d+)er\b", lambda m: m[1])],
         "tip": [(r"luer[- ]?lock|\bll\b", "luer_lock"),
-                (r"luer(?![- ]?lock)(?:[- ]?slip)?", "luer_slip")],
+                (r"luer(?![- ]?lock)(?:[- ]?slip)?|\bslip\b", "luer_slip")],
     },
     "gauze": {
         "size_cm": [(AREA, area)],
@@ -200,6 +200,11 @@ class Reading:
     @property
     def missing(self):
         return [n for n in REQUIRED.get(self.category, ()) if n not in self.details]
+
+    def unused_words(self, text):
+        """Words that had no influence on the result, so that a person can look at them."""
+        words = re.finditer(r"[^\W\d_]{3,}", text)
+        return [m[0] for m in words if self.rest[m.start() : m.end()] == m[0]]
 
 
 FOLD = str.maketrans("äöüß×", "aousx")
