@@ -38,6 +38,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/make_catalogue.py" = ["E501"] # tables
+"scripts/make_diagram.py" = ["E501"] # drawing
 "wardmatch/attributes.py" = ["E501"] # tables
 
 [tool.pytest.ini_options]
