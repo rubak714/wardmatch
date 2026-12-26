@@ -63,3 +63,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+---
+
+## This project
+
+The guidelines above come from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+
+- Check a change with `ruff check . && ruff format --check . && pytest`, and in `web/` with `npm test && npm run build`. Commit the built page.
+- The model may read, but never choose an article, convert a number or fill in a missing detail. Keep the checks in `Agent.accept`.
+- "Almost the same" is a wrong match. An article that does not state a detail does not fit.
+- `eval/test.csv` was run once. Do not tune on it and do not overwrite its results. A new claim needs new lines.
+- The catalogue is fictional. Say so wherever its numbers appear.
