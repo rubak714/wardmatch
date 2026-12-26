@@ -55,7 +55,7 @@ def test_a_typing_error_is_solved(agent, says):
 
 
 def test_an_invented_detail_is_refused(agent, says):
-    """Qwen3 4B really did this: it called the compresses unsterile, and "proved" it with the size."""
+    """Qwen3 4B really did this: it "proved" that the compresses are unsterile with their size."""
     says(report("gauze", sterile=("Kompressen 10x10", "no")), ASK)
     result = match("Kompressen 10x10", agent.articles, agent)
     assert result.outcome == "ask"
