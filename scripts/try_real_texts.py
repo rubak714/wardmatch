@@ -23,7 +23,7 @@ def verdict(record):
 def main(sample):
     records = json.loads(DATA.read_text(encoding="utf-8"))[sample]
     print("| Product | Right | Wrong | Not recognised |\n|---|---|---|---|")
-    for category in [*(c for c, _ in CATEGORIES), None]:
+    for category in [*dict(CATEGORIES), None]:
         own = [r for r in records if category in (None, r["category"])]
         if own:
             n = Counter(map(verdict, own))
