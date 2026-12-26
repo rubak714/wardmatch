@@ -141,7 +141,9 @@ def variants(category):
 
 
 def gtin(rng):
-    digits = "2" + "".join(rng.choices("0123456789", k=11))  # GTINs starting with 2 are never public
+    digits = "2" + "".join(
+        rng.choices("0123456789", k=11)
+    )  # GTINs starting with 2 are never public
     total = sum(int(d) * (3 if i % 2 else 1) for i, d in enumerate(digits))
     return digits + str(-total % 10)
 
@@ -212,8 +214,14 @@ def main():
     write("kranich.csv", ["Artikelnummer", "Bezeichnung", "VE", "EAN", "Preis/VE"],
           [(r["sku"], r["text"], f"{r['pack']} Stück", r["gtin"], german(r["price"])) for r in lists["Kranich"]],
           encoding="cp1252")  # fmt: skip
-    write("dachs.csv", ["ARTNR", "TEXT1", "EAN", "PREIS"],  # the pack size is inside the text
-          [(r["sku"], f"{r['text']} VE{r['pack']}", r["gtin"], german(r["price"])) for r in lists["Dachs"]])
+    write(
+        "dachs.csv",
+        ["ARTNR", "TEXT1", "EAN", "PREIS"],  # the pack size is inside the text
+        [
+            (r["sku"], f"{r['text']} VE{r['pack']}", r["gtin"], german(r["price"]))
+            for r in lists["Dachs"]
+        ],
+    )
     write("otter.csv", ["item_no", "description", "uom", "gtin", "unit_price_eur"],
           [(r["sku"], r["text"], f"BX/{r['pack']}", r["gtin"], r["price"]) for r in lists["Otter"]],
           delimiter=",")  # fmt: skip
