@@ -88,3 +88,11 @@ def test_a_suggestion_shows_what_does_not_fit(desk):
 def test_a_difference_that_the_line_does_not_mention_is_shown(desk):
     assert desk.solve("Viggo grün mit Port")["unsaid"] == ["safety version"]
     assert desk.solve("Absaugkatheter CH 14")["unsaid"] == []
+
+
+def test_a_person_has_to_check_what_the_agent_has_read(client, desk, monkeypatch):
+    solve = desk.solve
+    monkeypatch.setattr(desk, "solve", lambda text: solve(text) | {"read_by": "agent"})
+    client.post("/api/lines", json={"text": "Viggo rosa"})
+    line = finished(client)[0]
+    assert (line["state"], line["result"]["outcome"]) == ("open", "match")

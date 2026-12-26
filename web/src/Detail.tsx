@@ -22,6 +22,9 @@ export function Detail({ line, result, answer }: Props) {
     if (a.packs) setPacks(String(a.packs));
   };
 
+  const guess = result.outcome === "match" && result.read_by === "agent";
+  const verdict = guess ? "ask" : result.outcome;
+
   return (
     <section className="detail" aria-label="Selected line">
       <p className="request">
@@ -30,8 +33,8 @@ export function Detail({ line, result, answer }: Props) {
         )}
       </p>
 
-      <div className={`verdict ${result.outcome}`}>
-        <strong>{TITLE[result.outcome]}</strong>
+      <div className={`verdict ${verdict}`}>
+        <strong>{guess ? "Please check what the agent has read" : TITLE[result.outcome]}</strong>
         <span>{result.message}</span>
         <span className={`by ${result.read_by}`}>read by {result.read_by === "agent" ? "the agent" : "rules"}</span>
       </div>

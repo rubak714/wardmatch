@@ -44,7 +44,9 @@ def work(desk, store, wake, stop):
                       "read_by": "rules", "category": None, "quantity": None,
                       "details": [], "unused": [], "unsaid": [],
                       "offers": [], "closest": []}  # fmt: skip
-        store.propose(line["id"], result["outcome"] == "match", result)
+        # The agent was wrong more often in the exam, so a person has to check its reading.
+        ready = result["outcome"] == "match" and result["read_by"] == "rules"
+        store.propose(line["id"], ready, result)
 
 
 def safe_cell(value):
