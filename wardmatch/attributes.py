@@ -179,6 +179,9 @@ QUANTITY = [
 ]
 
 
+FILLERS = {"mit", "with", "und", "and", "für", "for", "von", "the", "bitte", "please"}
+
+
 @dataclass
 class Detail:
     value: str
@@ -204,7 +207,11 @@ class Reading:
     def unused_words(self, text):
         """Words that had no influence on the result, so that a person can look at them."""
         words = re.finditer(r"[^\W\d_]{3,}", text)
-        return [m[0] for m in words if self.rest[m.start() : m.end()] == m[0]]
+        return [
+            m[0]
+            for m in words
+            if self.rest[m.start() : m.end()] == m[0] and m[0].lower() not in FILLERS
+        ]
 
 
 FOLD = str.maketrans("äöüß×", "aousx")

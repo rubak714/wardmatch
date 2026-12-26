@@ -73,7 +73,7 @@ def test_what_the_rules_understood_is_no_longer_available():
 def test_a_word_without_influence_is_reported():
     """The exam found "slip tip" silently ignored, and a Luer lock syringe was offered."""
     text = "10 ml syringe bitte hellblau"
-    assert read(text).unused_words(text) == ["bitte", "hellblau"]
+    assert read(text).unused_words(text) == ["hellblau"]
 
 
 def test_slip_tip():
