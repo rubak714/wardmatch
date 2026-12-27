@@ -12,12 +12,13 @@ automatically is **wrong**, also if it is only one size off. `data/truth.csv` ho
 article really is, and the matcher never reads it.
 
 <!-- test:start -->
-| Way | Right article, of 73 | Wrong article | Left to a person | Slowest line |
-|---|---|---|---|---|
-| Similar letters | 28 | 34 | 38 | under 0.1 s |
-| Similar meaning (embeddings) | 33 | 55 | 12 | 0.3 s |
-| Rules, then compare facts | 66 | 1 | 33 | under 0.1 s |
-| Rules and agent, then compare facts | 70 | 3 | 27 | 36.8 s |
+<table>
+<tr><th width="280" align="left">Way</th><th width="140" align="left">Right, of 73</th><th width="140" align="left">Wrong</th><th width="140" align="left">Left to a person</th><th width="140" align="left">Slowest line</th></tr>
+<tr><td>Similar letters</td><td>28</td><td>34</td><td>38</td><td>under 0.1 s</td></tr>
+<tr><td>Similar meaning (embeddings)</td><td>33</td><td>55</td><td>12</td><td>0.3 s</td></tr>
+<tr><td>Rules, then compare facts</td><td>66</td><td>1</td><td>33</td><td>under 0.1 s</td></tr>
+<tr><td>Rules and agent, then compare facts</td><td>70</td><td>3</td><td>27</td><td>36.8 s</td></tr>
+</table>
 <!-- test:end -->
 
 <!-- facts:start -->
@@ -35,12 +36,13 @@ handles the most lines of `dev.csv` correctly is used. *Similar letters* is `tok
 These 60 lines were looked at while the rules were written, so the good result says little.
 
 <!-- dev:start -->
-| Way | Right article, of 45 | Wrong article | Left to a person | Slowest line |
-|---|---|---|---|---|
-| Similar letters | 21 | 27 | 12 | under 0.1 s |
-| Similar meaning (embeddings) | 26 | 25 | 9 | 0.3 s |
-| Rules, then compare facts | 45 | 0 | 15 | under 0.1 s |
-| Rules and agent, then compare facts | 45 | 0 | 15 | 35.0 s |
+<table>
+<tr><th width="280" align="left">Way</th><th width="140" align="left">Right, of 45</th><th width="140" align="left">Wrong</th><th width="140" align="left">Left to a person</th><th width="140" align="left">Slowest line</th></tr>
+<tr><td>Similar letters</td><td>21</td><td>27</td><td>12</td><td>under 0.1 s</td></tr>
+<tr><td>Similar meaning (embeddings)</td><td>26</td><td>25</td><td>9</td><td>0.3 s</td></tr>
+<tr><td>Rules, then compare facts</td><td>45</td><td>0</td><td>15</td><td>under 0.1 s</td></tr>
+<tr><td>Rules and agent, then compare facts</td><td>45</td><td>0</td><td>15</td><td>33.5 s</td></tr>
+</table>
 <!-- dev:end -->
 
 ## 🌍 Real product texts
@@ -49,10 +51,11 @@ The fictional catalogue is tidy, even with its mistakes. So the rules also had t
 FDA's public device database, for example `GLOVE,SURG,SIGNATURE LTX,ESS,LTX,PF,6`. The FDA's own product code
 is the answer key. There are ten kinds of products, and no company has more than six texts per code.
 
-| 660 unseen texts | Right product | Wrong product | Not recognised |
-|---|---|---|---|
-| rules made for the fictional catalogue | 421 | 37 | 202 |
-| after improving them with 660 other texts | 459 | 29 | 172 |
+<table>
+<tr><th width="280" align="left">Rules, on 660 unseen texts</th><th width="180" align="left">Right product</th><th width="180" align="left">Wrong product</th><th width="200" align="left">Not recognised</th></tr>
+<tr><td>made for the fictional catalogue</td><td>421</td><td>37</td><td>202</td></tr>
+<tr><td>improved with 660 other real texts</td><td>459</td><td>29</td><td>172</td></tr>
+</table>
 
 - **Six of ten was the honest start.** The worst mistake was reading surgical gloves as examination gloves,
   because the rules expected the words in one order.
@@ -71,7 +74,7 @@ python scripts/try_real_texts.py unseen
   first, but the same knowledge is in all three. Real wards write stranger things, so real numbers will be
   lower. That is why [an exam by another person](03-my-contribution.md) is the next step.
 - **100 lines are few.** One or three wrong articles can be luck, in both directions.
-- **An exam counts once.** These are the results of the first run. Two of the
+- **An exam counts once.** These are the results of the first run. The
   [three mistakes](04-debug-log.md) are fixed now, so running `wardmatch eval test` again would flatter the
   matcher and overwrite the record.
 - **No clinical judgement.** Which details matter is a guess, written down in

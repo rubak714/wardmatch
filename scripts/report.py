@@ -29,15 +29,21 @@ def load(exam):
 def table(exam):
     reports = load(exam)
     possible = sum(ln["expect"] == "match" for ln in reports["rules"]["lines"])
+    # HTML, because a Markdown table cannot have fixed column widths.
+    heads = [f"Right, of {possible}", "Wrong", "Left to a person", "Slowest line"]
     rows = [
-        f"| Way | Right article, of {possible} | Wrong article | Left to a person | Slowest line |",
-        "|---|---|---|---|---|",
+        "<table>",
+        '<tr><th width="280" align="left">Way</th>'
+        + "".join(f'<th width="140" align="left">{h}</th>' for h in heads)
+        + "</tr>",
     ]
     for way, name in NAMES.items():
         c = reports[way]["count"]
         slowest = max(ln["seconds"] for ln in reports[way]["lines"])
         time = "under 0.1 s" if slowest < 0.1 else f"{slowest:.1f} s"
-        rows.append(f"| {name} | {c['right']} | {c['wrong']} | {c['person']} | {time} |")
+        cells = [name, c["right"], c["wrong"], c["person"], time]
+        rows.append("<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>")
+    rows.append("</table>")
     return "\n".join(rows)
 
 
