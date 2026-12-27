@@ -82,7 +82,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 33.49,
+   "seconds": 24.777,
    "outcome": "ask",
    "read_by": "agent",
    "read": {
@@ -95,7 +95,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 27.436,
+   "seconds": 22.592,
    "outcome": "ask",
    "read_by": "agent",
    "read": {
@@ -232,7 +232,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 3.571,
+   "seconds": 14.426,
    "outcome": "ask",
    "read_by": "agent",
    "read": {}
@@ -326,7 +326,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 0.002,
+   "seconds": 0.0,
    "outcome": "none",
    "read_by": "rules",
    "read": {
@@ -409,7 +409,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 14.042,
+   "seconds": 14.764,
    "outcome": "ask",
    "read_by": "agent",
    "read": {
@@ -479,7 +479,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 16.196,
+   "seconds": 27.066,
    "outcome": "ask",
    "read_by": "agent",
    "read": {
@@ -548,7 +548,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 24.298,
+   "seconds": 24.703,
    "outcome": "ask",
    "read_by": "agent",
    "read": {
@@ -679,7 +679,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 14.642,
+   "seconds": 15.653,
    "outcome": "ask",
    "read_by": "agent",
    "read": {}
@@ -796,7 +796,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 3.139,
+   "seconds": 13.016,
    "outcome": "ask",
    "read_by": "agent",
    "read": {}
@@ -807,7 +807,7 @@
    "verdict": "person",
    "article": null,
    "packs": null,
-   "seconds": 3.159,
+   "seconds": 3.726,
    "outcome": "ask",
    "read_by": "agent",
    "read": {}

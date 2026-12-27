@@ -41,7 +41,7 @@ These 60 lines were looked at while the rules were written, so the good result s
 <tr><td>Similar letters</td><td>21</td><td>27</td><td>12</td><td>under 0.1 s</td></tr>
 <tr><td>Similar meaning (embeddings)</td><td>26</td><td>25</td><td>9</td><td>0.3 s</td></tr>
 <tr><td>Rules, then compare facts</td><td>45</td><td>0</td><td>15</td><td>under 0.1 s</td></tr>
-<tr><td>Rules and agent, then compare facts</td><td>45</td><td>0</td><td>15</td><td>33.5 s</td></tr>
+<tr><td>Rules and agent, then compare facts</td><td>45</td><td>0</td><td>15</td><td>27.1 s</td></tr>
 </table>
 <!-- dev:end -->
 
