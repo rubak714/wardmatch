@@ -24,8 +24,8 @@ important detail is missing, it asks a person and does not guess.**
 A nurse is busy and writes: `Viggo grün mit Port 150 St`. This means a thin tube for a vein, size 18G, with an extra
 opening, 150 pieces. The supplier calls the same thing `VVK 18G M.PORT`. Somebody has to connect the two.
 
-Most lines are easy. A few are dangerous, because a wrong article can look almost right. Size 18G and size 20G differ
-by one character, but they are not the same in a vein.
+Most lines are easy. A few are dangerous, because a wrong article can look almost right. Size 18G and size 20G look
+alike in a list, but they are not the same in a vein.
 
 These people have the problem, and this is how the project could help them:
 
