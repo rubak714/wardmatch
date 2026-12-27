@@ -42,14 +42,15 @@ is never shown as ready. It goes to a person, with the proof next to it.
 
 **The question:** how to notice that a model has made something up?
 
-**Decision:** three checks. It can only write values that exist in the catalogue. Every detail needs the
-exact words from the line, and those words cannot prove a second detail. A number must stand in the line.
+**Decision:** four checks. It can only write values that exist in the catalogue. Every detail needs the
+exact words from the line, and those words cannot prove a second detail. A number must stand in the line. The
+product needs a word from the line too, and a word that fits several products, like "Katheter", is no proof.
 
 **Why:** the checks need no second model, and each one answers a real mistake. They do not catch everything:
-nobody checks yet whether the kind of product was guessed.
+a word that the catalogue does not know, like a typing error, is accepted as the name of a product.
 
 **The price:** lines with a real conversion, like "4x4 inch", go to a person although a model could often
-solve them.
+solve them. So does "Katheter Ch 16 silikon", which the model understood without the last check.
 
 **Reconsider if:** many lines use other units. Then code should convert them, not the model.
 

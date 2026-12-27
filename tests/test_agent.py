@@ -35,9 +35,10 @@ def says(monkeypatch):
     return script
 
 
-def report(category, **details):
+def report(category, word="", **details):
     return {
         "action": "report_reading",
+        "product_word": word,
         "category": category,
         "details": {n: {"quote": q, "value": v} for n, (q, v) in details.items()},
     }
@@ -70,7 +71,7 @@ def test_one_word_cannot_prove_two_details(agent, says):
 def test_a_quote_from_the_catalogue_is_no_proof(agent, says):
     says(
         {"action": "search_catalogue", "query": "Venflon"},
-        report("iv_cannula", gauge=("20 G", "20")),
+        report("iv_cannula", "Venflon", gauge=("20 G", "20")),
         ASK,
     )
     assert match("Venflon", agent.articles, agent).outcome == "ask"
@@ -86,6 +87,20 @@ def test_the_agent_does_not_estimate_numbers(agent, says):
     """From the exam: "the big syringes" became 10 ml."""
     says(report("syringe", volume_ml=("großen", "10")), ASK)
     assert match("Spritzen, die großen", agent.articles, agent).outcome == "ask"
+
+
+@pytest.mark.parametrize("word", ["Katheter", "Katheter CH 14", "CH 14", "", "Absaugkatheter"])
+def test_the_agent_does_not_guess_the_product(agent, says, word):
+    """From the exam: "Katheter CH 14" became a suction catheter."""
+    says(report("suction_catheter", word), ASK)
+    result = match("Katheter CH 14", agent.articles, agent)
+    assert (result.outcome, result.reading.category) == ("ask", None)
+
+
+def test_a_misspelled_product_is_understood(agent, says):
+    says(report("syringe", "Sprizen", tip=("LL", "luer lock")))
+    reading = match("Sprizen 10 ml LL", agent.articles, agent).reading
+    assert (reading.category, reading.values["volume_ml"]) == ("syringe", "10")
 
 
 def test_the_rules_win_against_the_agent(agent, says):
