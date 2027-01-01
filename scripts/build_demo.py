@@ -16,7 +16,7 @@ def build(out):
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(ROOT / "website", out, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(ROOT / "data" / "raw", out / "data" / "raw")
-    # No __init__.py: GitHub Pages leaves out files that start with "_", and Python works without it.
+    # Without __init__.py, because GitHub Pages hides files that start with "_".
     (out / "wardmatch").mkdir()
     for name in ("attributes", "clean", "match"):
         shutil.copy(ROOT / "wardmatch" / f"{name}.py", out / "wardmatch")
