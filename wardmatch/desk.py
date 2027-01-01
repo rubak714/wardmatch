@@ -10,12 +10,14 @@ from . import models
 from .agent import Agent
 from .attributes import OPTIONAL
 from .clean import load
-from .match import LABELS, compare, match
+from .match import LABELS, compare, is_unusual, match
 from .search import Search
 
 CACHE = Path(os.environ.get("WARDMATCH_CACHE", "var/vectors"))
 
 
+# Turning 665 texts into numbers takes time. So I keep the result and name it after its content:
+# if a text changes, the name changes, and it is calculated again.
 def article_vectors(articles):
     """Vectors for the catalogue. They are computed again only if a text or the model changes."""
     texts = [a.text for a in articles]
@@ -27,6 +29,8 @@ def article_vectors(articles):
     return np.load(file)
 
 
+# One place where everything comes together, so that the page and the command line give the same
+# answer.
 class Desk:
     def __init__(self, with_models=True):
         self.articles, self.cleaning = load()
@@ -41,6 +45,7 @@ class Desk:
         result = match(text, self.articles, self.agent)
         reading = result.reading
         offers = [self.describe(o.article, reading, o.packs) for o in result.offers]
+        # Nothing fits? Then I show what is similar, but I never call it a match.
         closest = [] if offers else self.search.both(text, 5)
         return {
             "outcome": result.outcome,
@@ -54,6 +59,8 @@ class Desk:
             ],
             "unused": reading.unused_words(text),
             "unsaid": self.unsaid(reading, result.offers),
+            # The cheapest offer is the one that is chosen first, so its packs are the ones I check.
+            "unusual": bool(offers) and is_unusual(offers[0]["packs"]),
             "offers": offers,
             "closest": [self.describe(a, reading) for a in closest],
         }

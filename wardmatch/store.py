@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS lines (
 )"""
 
 
+# The file on the disk is the memory. If the program stops, no decision is lost.
 class Store:
     def __init__(self, path=DB):
         if str(path) != ":memory:":
@@ -42,6 +43,7 @@ class Store:
         rows = self.run("SELECT * FROM lines WHERE state = 'waiting' ORDER BY id LIMIT 1")
         return rows[0] if rows else None
 
+    # The program can only propose. It has no way to write "approved".
     def propose(self, line_id, ready, result):
         self.run(
             "UPDATE lines SET state = ?, result = ? WHERE id = ? AND state = 'waiting'",

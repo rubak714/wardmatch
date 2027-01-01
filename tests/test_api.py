@@ -43,6 +43,13 @@ def test_from_the_line_to_the_order(client):
     assert offer["sku"] in order[1]
 
 
+def test_a_surprisingly_big_order_waits_for_a_person(client):
+    client.post("/api/lines", json={"text": "9999 Pack Viggo rosa\n9 Pack Viggo rosa"})
+    big, normal = finished(client)
+    assert (big["state"], big["result"]["unusual"]) == ("open", True)
+    assert (normal["state"], normal["result"]["unusual"]) == ("matched", False)
+
+
 def test_nothing_is_ordered_without_a_person(client):
     client.post("/api/lines", json={"text": "Viggo rosa 100 St"})
     finished(client)

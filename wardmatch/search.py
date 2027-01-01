@@ -14,6 +14,8 @@ from .attributes import fold
 RRF_K = 60  # the usual constant for merging rankings
 
 
+# Two ways of searching, because each one misses something. Keywords miss other words for the same
+# thing, and meaning misses small numbers like 18 and 20.
 class Search:
     def __init__(self, articles, vectors=None):
         self.articles = articles
@@ -44,6 +46,8 @@ class Search:
 
     def both(self, text, limit=10):
         """Merge the two rankings by position, because their scores cannot be compared."""
+        # This is called reciprocal rank fusion. A first place gives many points, a late place
+        # few. An article that both lists like goes up.
         points = {}
         for ranking in (self.by_keyword(text), self.by_meaning(text)):
             for position, i in enumerate(ranking):

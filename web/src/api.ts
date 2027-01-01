@@ -23,6 +23,7 @@ export type Result = {
   details: { label: string; value: string; quote: string }[];
   unused: string[]; // words of the line that had no influence
   unsaid: string[]; // the fitting articles differ here, and the line does not mention it
+  unusual?: boolean; // so many packs that it may be a typing error. Lines from before this check have no answer
   offers: Article[];
   closest: Article[];
 };
