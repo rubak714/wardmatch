@@ -4,7 +4,7 @@ import { loadPyodide } from "/invoice-review-desk/pyodide/pyodide.mjs";
 
 // The real files of the app. This page has no rules of its own.
 const FILES = [
-  "wardmatch/__init__.py", "wardmatch/attributes.py", "wardmatch/clean.py", "wardmatch/match.py", "play.py",
+  "wardmatch/attributes.py", "wardmatch/clean.py", "wardmatch/match.py", "play.py",
   ...["dachs", "igel", "kranich", "luchs", "otter"].map((name) => `data/raw/${name}.csv`),
 ];
 const EXAMPLES = ["Viggo grün mit Port 150 St", "Kompressen 10x10", "VVK 19G", "Viggo rosa oder grün", "9999 Pack Viggo rosa",
