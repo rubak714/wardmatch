@@ -3,6 +3,9 @@
 **WardMatch reads messy order lines from hospital wards and finds the exact article in five price lists. If an
 important detail is missing, it asks a person and does not guess.**
 
+**[▶ Try it in your browser](https://rubak714.github.io/demo/wardmatch/)**: type an order like a nurse in a hurry, then check four
+recorded answers of the AI.
+
 [![CI](https://github.com/rubak714/wardmatch/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/wardmatch/actions/workflows/ci.yml)
 ![Python 3.11 to 3.13](docs/badges/python.svg)
 ![Web: React and TypeScript](docs/badges/react.svg)
@@ -91,6 +94,13 @@ number must really stand in the line. And a word like "Katheter", which fits sev
 
 Why it is built this way, and what each choice costs: [decisions](docs/02-decisions.md)
 
+## 🎓 The AI ideas inside
+
+Seven ideas, each with an everyday picture, a number from this project and an interview question:
+[my AI lessons](docs/06-ai-lessons.md). The most useful one for me: **the AI must show the words that prove its answer.**
+
+Three choices are waiting for me, with the numbers next to them: [my decisions](docs/07-my-decisions.md)
+
 ## 📊 Results
 
 The program was tested with 100 new order lines. They were saved before the program existed, and the test was run once:
@@ -169,7 +179,8 @@ pip install -e .
 wardmatch serve
 ```
 
-Open <http://127.0.0.1:8000> and try to fool it:
+Without installing anything, there is the [live page](https://rubak714.github.io/demo/wardmatch/). On your own computer, open
+<http://127.0.0.1:8000> and try to fool it:
 
 <table>
 <tr><th width="280" align="left">Type this</th><th width="560" align="left">What should happen</th></tr>
@@ -217,9 +228,10 @@ This part has to come from me. It stays open until I have really done it:
 
 <table>
 <tr><th width="280" align="left">My part</th><th width="560" align="left">Status</th></tr>
-<tr><td>My own function</td><td><a href="docs/03-my-contribution.md"><code>is_unusual()</code> and its two tests</a>: open</td></tr>
+<tr><td>Explain one function without help</td><td><a href="docs/03-my-contribution.md"><code>is_unusual()</code></a>, written by Claude at my request: open</td></tr>
+<tr><td>Three choices of my own</td><td><a href="docs/07-my-decisions.md">the numbers are ready</a>, my choices are open</td></tr>
 <tr><td>My own test</td><td><a href="docs/03-my-contribution.md">30 new order lines</a>: open</td></tr>
-<tr><td>My three decisions</td><td><a href="docs/02-decisions.md">the decisions are described</a>, my review is open</td></tr>
+<tr><td>Review of the design</td><td><a href="docs/02-decisions.md">the decisions are described</a>, my review is open</td></tr>
 <tr><td>The problem in my own words</td><td><a href="docs/01-problem-and-pilot.md">a first version is there</a>, mine is open</td></tr>
 <tr><td>My own run and a short video</td><td><a href="docs/03-my-contribution.md">on my own computer</a>: open</td></tr>
 </table>
@@ -239,6 +251,7 @@ This part has to come from me. It stays open until I have really done it:
 ```
 wardmatch/   cleaning, rules, agent, matching, search, server
 web/         the review desk in React and TypeScript
+website/     the live page, with the same rules in the browser
 data/        five fictional price lists, the truth about them, and real texts from the FDA
 eval/        the order lines of the test, and all results
 scripts/     make the catalogue, the badges, the diagram and the results

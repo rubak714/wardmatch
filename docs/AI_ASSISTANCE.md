@@ -14,7 +14,10 @@ separates what is mine, what is not, and what I still have to check.
 | Python code, web page and tests | | Claude | automatic tests | not yet |
 | Order lines and measurements | | Claude, on a cloud Linux computer | stored in [`eval/results`](../eval/results) | not yet |
 | [Decisions](02-decisions.md), [debug log](04-debug-log.md) and the other texts | | Claude, first version | links are tested | not yet |
-| [My own function, exam and runs](03-my-contribution.md) | open | hints only | | |
+| `is_unusual()` and its tests | asked Claude to write it | Claude | automatic tests | not yet |
+| [AI lessons](06-ai-lessons.md) and the [live page](https://rubak714.github.io/demo/wardmatch/) | asked for them | Claude | automatic tests, and a browser | not yet |
+| [Three choices](07-my-decisions.md) | open | prepared the numbers | | |
+| [My own exam and runs](03-my-contribution.md) | open | hints only | | |
 
 "Not yet" is not modesty. It changes only when I have really read or run that part.
 

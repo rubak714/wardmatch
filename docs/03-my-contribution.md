@@ -9,27 +9,23 @@ What Claude did is on the page [who did what](AI_ASSISTANCE.md).
 | Set the rules: honest credit, coding guidelines, evidence before claims | done, 26 December 2026 | [CLAUDE.md](../CLAUDE.md), [who did what](AI_ASSISTANCE.md) |
 | Describe the problem in my own words | open | |
 | Review the three [decisions](02-decisions.md) | open | |
-| Write one core function and two tests myself | open | |
+| Explain `is_unusual()` and its tests without help | open | |
+| Make the three choices in [my decisions](07-my-decisions.md) | open | |
 | Write 30 new order lines and run the exam | open | |
 | Run it on my own computer | open | |
 | Record a walkthrough of two minutes | open | |
 
-## 🐍 The function I want to write myself
+## 🐍 The function I want to explain
 
-**The gap:** somebody types `9999` instead of `99`. Today WardMatch would calculate the packs and say nothing.
+First I wanted to write this function myself. Then I asked Claude to write it, so that I can learn from it line by line.
 
-**The function:** `is_unusual(packs, limit=20)` in `wardmatch/match.py`. It returns `True` if a line asks for
-more packs than the limit, and `False` if not. If the line names no quantity, `packs` is `None`.
+**The gap:** somebody types `9999` instead of `99`. Before, WardMatch calculated the packs and said nothing.
 
-**Two tests,** in `tests/test_my_core_logic.py`:
+**The function:** `is_unusual(packs, limit=20)` in [`wardmatch/match.py`](../wardmatch/match.py). Its tests are in
+[`tests/test_my_core_logic.py`](../tests/test_my_core_logic.py). If it says yes, the line waits for a person.
 
-1. a normal and a huge number of packs
-2. a line without a quantity
-
-**Questions to answer before I write it:** what happens exactly at the limit? Why does `None > 20` crash in
-Python? Then I change one requirement: every product gets its own limit.
-
-There is no solution in this repository.
+**Questions I should be able to answer:** what happens exactly at the limit? Why does `None > 20` crash in Python? Why does the
+program only ask, and not correct the number? Then I delete the function, write it again from memory, and run `pytest`.
 
 ## 📝 The exam I want to write myself
 
