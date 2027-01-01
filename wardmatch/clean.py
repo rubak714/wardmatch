@@ -15,6 +15,7 @@ from .attributes import read
 RAW = Path(__file__).parent.parent / "data" / "raw"
 
 
+# Every supplier calls the columns differently. This small form says which name means what.
 @dataclass
 class PriceList:
     supplier: str
@@ -65,6 +66,8 @@ def repair_umlauts(text):
         return text
 
 
+# The last digit of a barcode number is calculated from the others. So a typing error can be
+# noticed.
 def valid_gtin(code):
     if not re.fullmatch(r"\d{13}", code):
         return False
@@ -80,6 +83,8 @@ def euros(text):
     return float(text)
 
 
+# Nothing is thrown away in silence. Every repair is counted, and the numbers are shown to the
+# person.
 def load(raw=RAW):
     """All articles, and a count of what had to be done to them."""
     articles, report = {}, Counter()

@@ -42,10 +42,13 @@ def work(desk, store, wake, stop):
             log.exception("line %s failed", line["id"])
             result = {"outcome": "ask", "message": "Something went wrong. Please check by hand.",
                       "read_by": "rules", "category": None, "quantity": None,
-                      "details": [], "unused": [], "unsaid": [],
+                      "details": [], "unused": [], "unsaid": [], "unusual": False,
                       "offers": [], "closest": []}  # fmt: skip
         # The agent was wrong more often in the exam, so a person has to check its reading.
-        ready = result["outcome"] == "match" and result["read_by"] == "rules"
+        # A surprisingly big order also waits for a second look.
+        ready = (
+            result["outcome"] == "match" and result["read_by"] == "rules" and not result["unusual"]
+        )
         store.propose(line["id"], ready, result)
 
 

@@ -53,6 +53,8 @@ class Agent:
     def __init__(self, articles, search):
         self.articles = articles
         self.search = search
+        # I collect the values that really exist. Later the model can only pick from them, so it
+        # cannot invent a size "19".
         self.values = {}  # category -> detail -> values that exist in the catalogue
         for category in REQUIRED:
             own = [a for a in articles if a.category == category]
@@ -72,6 +74,8 @@ class Agent:
             details = {
                 name: {
                     "type": "object",
+                    # No value without a quote. This is the heart of the agent: it has to show
+                    # where it read it.
                     "properties": {"quote": {"type": "string"}, "value": {"enum": values}},
                     "required": ["quote", "value"],
                 }
@@ -89,6 +93,8 @@ class Agent:
             )
         if not reading.category:
             reports.append(choice("report_reading", category={"const": "other"}))
+        # It may look something up once. Without this limit it could go on searching instead of
+        # answering.
         if may_search:
             reports.append(choice("search_catalogue", query={"type": "string"}))
         return {"anyOf": [*reports, choice("ask_person")]}
@@ -104,6 +110,8 @@ class Agent:
                 f"Still unknown: {', '.join(reading.missing) or 'category'}",
             },
         ]
+        # If the agent fails, this first answer stays: a question for a person. Giving up is
+        # always allowed.
         result = decide(reading, self.articles)
         searched = False
         for _ in range(MAX_STEPS):
@@ -126,6 +134,8 @@ class Agent:
                 result = decide(better, self.articles)
                 if not problems:
                     break
+                # It learns what was wrong and may try again. That works better than asking the
+                # same question twice.
                 reply = "Not accepted. " + " ".join(problems)
             messages += [
                 {"role": "assistant", "content": answer},
@@ -134,6 +144,7 @@ class Agent:
         result.read_by = "agent"
         return result
 
+    # "Katheter" fits a bladder catheter and a suction catheter. Such a word must not decide.
     def names(self, word, category):
         """Can this word mean this product and no other? "Katheter" fits several."""
         for part in re.findall(r"[^\W\d_]{3,}", fold(word)):

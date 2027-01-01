@@ -81,6 +81,7 @@ LATEX_FREE = r"latex[- ]?(?:frei|free|fr\.|allerg)"
 LATEX = r"latex(?![- ]?(?:frei|free|fr\.|allerg))"
 
 
+# "10,0 x 10" and "10x10" become the same text, so that they can be compared.
 def area(match):
     return f"{plain(match[1])}x{plain(match[2])}"
 
@@ -90,6 +91,8 @@ def plain(number):
     return f"{float(number):g}"
 
 
+# Size can be written as a number, as a diameter or as a colour. The order is from clear to less
+# clear.
 def gauge_rules(category):
     diameters = DIAMETERS[category]
     return [
@@ -184,12 +187,15 @@ QUANTITY = [
 FILLERS = {"mit", "with", "und", "and", "für", "for", "von", "the", "bitte", "please"}
 
 
+# A value never travels alone. The words that prove it come with it.
 @dataclass
 class Detail:
     value: str
     quote: str
 
 
+# What I understood from a line. "unclear" is its own place, because two answers are not the same
+# as no answer.
 @dataclass
 class Reading:
     category: str | None = None
@@ -256,6 +262,8 @@ def read(text, category=None):
                     # Read once is enough: the "Port" in "ohne Port" is not a port.
                     left = blank(left, *m.span())
                     reading.rest = blank(reading.rest, *m.span())
+        # One value is an answer. Two values are a question for the ward, and I never pick one of
+        # them.
         if len(found) == 1:
             ((value, quote),) = found.items()
             reading.details[name] = Detail(value, quote)

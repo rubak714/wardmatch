@@ -39,6 +39,7 @@ def truth():
         }
 
 
+# Three results, not two. "Left to a person" is not a mistake, but it is not done either.
 def judge(line, article_id, truths):
     """'right', 'wrong', or 'person' if nothing was matched automatically."""
     if article_id is None:
@@ -63,6 +64,8 @@ def most_similar(articles, vectors):
     return {"letters": letters, "meaning": meaning}
 
 
+# The simple ways get a fair chance: their cut-off is chosen for them, but only on the practice
+# lines.
 def best_cut_off(way, articles, truths):
     dev = lines("dev")
     answers = [(line, *way(line["text"])) for line in dev]

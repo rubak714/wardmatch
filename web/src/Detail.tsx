@@ -68,6 +68,12 @@ export function Detail({ line, result, answer }: Props) {
         </p>
       )}
 
+      {result.unusual && (
+        <p className="unused">
+          <strong>{result.offers[0].packs} packs is a lot.</strong> Please check that no digit is too much.
+        </p>
+      )}
+
       <h2>{result.offers.length ? "Fitting articles, cheapest per piece first" : "Similar articles, not a match"}</h2>
       {result.unsaid.length > 0 && (
         <p className="unsaid">The line does not mention: {result.unsaid.join(", ")}. The articles differ there.</p>
