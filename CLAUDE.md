@@ -74,4 +74,8 @@ The guidelines above come from [andrej-karpathy-skills](https://github.com/multi
 - The model may read, but never choose an article, convert a number or fill in a missing detail. Keep the checks in `Agent.accept`.
 - "Almost the same" is a wrong match. An article that does not state a detail does not fit.
 - `eval/test.csv` was run once. Do not tune on it and do not overwrite its results. A new claim needs new lines.
+- Rubaiya learns from this code. Comments say why a part is there, in simple words and as "I". They never claim that
+  Rubaiya typed the code.
+- Never fill in `docs/07-my-decisions.md` or a line in `docs/03-my-contribution.md`. Only Rubaiya does.
+- After a change to the rules or the price lists, build the live page again with `scripts/build_demo.py`.
 - The catalogue is fictional. Say so wherever its numbers appear.
