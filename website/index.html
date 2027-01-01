@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Type a messy hospital order and see which words prove which detail. A learning project with invented articles.">
+<title>WardMatch: order like a nurse in a hurry</title>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header>
+  <p class="brand">✓ WardMatch</p>
+  <h1>Write an order like a nurse in a hurry</h1>
+  <p>A nurse writes <q lang="de">Viggo grün mit Port</q>. The supplier calls it <q lang="de">VVK 18G M.PORT</q>. This page
+    connects the two. If a detail is missing, it asks and does not guess.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Try to fool the rules</h2>
+    <form id="form">
+      <label for="line">Your order line, in German or English</label>
+      <div class="row">
+        <input id="line" maxlength="300" autocomplete="off">
+        <button id="go" class="main" disabled>Starting …</button>
+      </div>
+    </form>
+    <p class="row" id="examples" aria-label="Examples"></p>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>2. Now check the AI</h2>
+    <p>Some lines are too messy for rules. Then a small AI model reads them, on the hospital's own computer. These four
+      answers were recorded in <a href="https://github.com/rubak714/wardmatch/blob/main/docs/05-evaluation.md">the test</a>.
+      Would you let them pass?</p>
+    <div id="check"></div>
+  </section>
+</main>
+<footer>
+  <p>All 665 articles, suppliers and prices are invented. This is a prototype and not medical advice. Nothing is ordered,
+    and what you type stays in your browser.</p>
+  <p>I am Rubaiya, and this is one of my projects. Claude, an AI assistant, wrote the code and this page.
+    <a href="https://github.com/rubak714/wardmatch">How it works, and who did what</a></p>
+</footer>
+<script type="module" src="play.js"></script>
+</body>
+</html>
